@@ -1,0 +1,21 @@
+# Visual Studio 忽略规则
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.userprefs
+
+# 编译产物
+*.exe
+*.dll
+*.pdb
+*.cache
+
+# NuGet
+packages/
+*.nupkg
+
+# SQLite 数据库文件（可选，根据需要保留或忽略）
+*.db
+*.sqlite

@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- 升级到 net8.0-windows，.NET 8 是长期支持版本，避免 net6 过期警告 -->
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>PLC_Monitor</AssemblyName>
+    <RootNamespace>PLC_Monitor</RootNamespace>
+    <!-- 显式指定NuGet包缓存路径，解决在某些环境下SpecialFolder.UserProfile返回空的问题 -->
+    <RestorePackagesPath>C:\Users\R9000P\.nuget\packages</RestorePackagesPath>
+  </PropertyGroup>
+
+  <!-- 发布配置：单文件独立部署 -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- S7.Net 是专门用于连接西门子S7系列PLC的开源库 -->
+    <PackageReference Include="NModbus" Version="3.0.79" />
+    <PackageReference Include="S7netplus" Version="0.20.0" />
+    <!-- SQLite 数据库 -->
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.3" />
+    <!-- ScottPlot.WinForms: 趋势曲线图表 -->
+    <PackageReference Include="ScottPlot.WinForms" Version="5.0.36" />
+    <!-- CsvHelper: CSV 导出 -->
+    <PackageReference Include="CsvHelper" Version="33.0.1" />
+    <!-- ClosedXML: Excel (.xlsx) 导入导出 -->
+    <PackageReference Include="ClosedXML" Version="0.104.2" />
+    <PackageReference Include="SunnyUI" Version="3.6.7" />
+  </ItemGroup>
+
+</Project>
